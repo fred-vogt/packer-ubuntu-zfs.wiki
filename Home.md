@@ -36,3 +36,20 @@ git stash apply "stash@{0}"
 ```bash
 AWS_PROFILE=admin-main make focal
 ```
+
+## Launch Instances
+```bash
+subnet_id=subnet-03e510321c333830c
+security_group_id=sg-01a505371adc66cf2
+ssh_key=manual-testing
+
+AWS_PROFILE=admin-main                         \
+aws --region="us-west-2"                       \
+  ec2 run-instances                            \
+    --image-id=${image_id}                     \
+    --instance-type=c5.large                   \
+    --key-name=${ssh_key}                      \
+    --subnet-id=${subnet_id}                   \
+    --security-group-ids=${security_group_id}  \
+    --associate-public-ip-addres
+```
