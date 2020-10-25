@@ -25,3 +25,7 @@ source "amazon-ebssurrogate" "source" {
 }
 ```
 
+## Build AMIs
+```bash
+AWS_PROFILE=admin-main make focal
+```
