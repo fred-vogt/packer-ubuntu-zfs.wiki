@@ -16,13 +16,18 @@ sudo ln -s "/usr/local/bin/packer-v${PACKER_VERSION}" "/usr/local/bin/packer"
 ```
 
 ## Modify template.pkr.hcl
-```
+```hcl
 source "amazon-ebssurrogate" "source" {
   vpc_id    = "vpc-02a21181283427bf2"
   subnet_id = "subnet-03e510321c333830c"
   associate_public_ip_address = true
   ...
 }
+```
+Save, reuse local working overrdes:
+```bash
+git stash push -m "cicdenv"
+git stash apply "stash@{0}"
 ```
 
 ## Build AMIs
