@@ -1,0 +1,24 @@
+Compatibility from a local Mac targeting [cicdenv](https://github.com/cicdenv/cicdenv).
+
+## Packer
+* https://www.packer.io/downloads
+  * https://releases.hashicorp.com/packer/1.6.4/packer_1.6.4_darwin_amd64.zip
+```bash
+PACKER_VERSION=1.6.4
+curl -sSL "https://releases.hashicorp.com/packer/${PACKER_VERSION}/packer_${PACKER_VERSION}_darwin_amd64.zip" \
+  -o "${HOME}/Downloads/packer_${PACKER_VERSION}_darwin_amd64.zip"
+unzip "${HOME}/Downloads/packer_${PACKER_VERSION}_darwin_amd64.zip"
+sudo mv "${HOME}/Downloads/packer" "/usr/local/bin/packer-v${PACKER_VERSION}"
+sudo ln -s "/usr/local/bin/packer-v${PACKER_VERSION}" "/usr/local/bin/packer"
+```
+
+## Modify template.pkr.hcl
+```
+source "amazon-ebssurrogate" "source" {
+  vpc_id    = "vpc-02a21181283427bf2"
+  subnet_id = "subnet-03e510321c333830c"
+  associate_public_ip_address = true
+  ...
+}
+```
+
