@@ -27,6 +27,8 @@ source "amazon-ebssurrogate" "source" {
 Save, reuse local working overrdes:
 ```bash
 git stash push -m "cicdenv"
+
+git stash list
 git stash apply "stash@{0}"
 ```
 
